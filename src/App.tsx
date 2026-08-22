@@ -19,6 +19,11 @@ export const App: React.FC = () => {
   const [isWeatherOpen, setIsWeatherOpen] = useState(false);
   const cycleIntervalSeconds = 15;
 
+  // Ensure document title is always Tanchun across all browsers
+  useEffect(() => {
+    document.title = 'Tanchun — Không Gian Học Tập & Khám Phá';
+  }, []);
+
   // Auto-cycle alternating effect across the 4 scenes
   useEffect(() => {
     if (
