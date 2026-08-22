@@ -1,0 +1,8 @@
+{
+  "name": "Asme, Velorah, Lumina & Measured Cinema",
+  "description": "Four cinematic atmosphere modes: Tanchun (Khám Phá), Tanchun (Dreams), Tanchun (Cosmic), and Tanchun (Spotlight) with unified study workspace, interactive floating cards, Pomodoro, Lofi audio, Flashcards, and Weather forecasting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
