@@ -114,9 +114,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const [isWorkspaceMenuOpen, setIsWorkspaceMenuOpen] = useState(false);
   const [activeFloatingCard, setActiveFloatingCard] = useState<string | null>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Spotlight refs for Measured theme
   const maskLayerRef = useRef<HTMLDivElement>(null);
@@ -132,17 +130,6 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
   const radius = 260;
 
   const currentConfig = SCENE_CONFIGS[currentScene] || SCENE_CONFIGS.asme;
-
-  // Close dropdown on click outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIsWorkspaceMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   // Ensure video auto-plays seamlessly
   useEffect(() => {
@@ -356,164 +343,14 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
               </span>
             </a>
 
-            {/* Dropdown Menu: "Không Gian Làm Việc" (Gộp Thẻ Nhớ, Học Tập, Tổng Quan, Thời Tiết) */}
-            <div ref={dropdownRef} className="relative hidden md:block">
-              <button
-                type="button"
-                onClick={() => setIsWorkspaceMenuOpen(!isWorkspaceMenuOpen)}
-                onMouseEnter={() => setIsWorkspaceMenuOpen(true)}
-                className={`flex items-center gap-1.5 text-sm font-medium px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                  isWorkspaceMenuOpen
-                    ? 'bg-white/20 text-white shadow-inner'
-                    : 'text-white/80 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <span>Không Gian Làm Việc</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isWorkspaceMenuOpen ? 'rotate-180 text-cyan-300' : ''
-                  }`}
-                />
-              </button>
-
-              {/* Dropdown Menu Popup */}
-              {isWorkspaceMenuOpen && (
-                <div
-                  onMouseLeave={() => setIsWorkspaceMenuOpen(false)}
-                  className="absolute top-full left-0 mt-2 w-72 liquid-glass-card bg-[#09101d]/95 border border-white/20 rounded-2xl p-2.5 shadow-2xl backdrop-blur-2xl animate-fade-rise z-50"
-                >
-                  <div className="text-[10px] uppercase font-semibold text-neutral-400 px-3 py-1 tracking-wider flex items-center justify-between">
-                    <span>Các Chuyên Mục Học Tập</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  </div>
-
-                  {/* Mục 1: Thẻ Nhớ (Flashcard System) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsWorkspaceMenuOpen(false);
-                      onOpenFlashcards();
-                    }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="p-2 rounded-lg bg-cyan-500/15 border border-cyan-400/25 text-cyan-300 group-hover:scale-105 transition-transform shrink-0">
-                      <Layers className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
-                        <span>Thẻ Nhớ (Flashcards)</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-mono">
-                          Lưu trữ
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-neutral-400">
-                        Ôn tập thông minh & lưu kiến thức vĩnh viễn
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Mục 2: Học Tập (Pomodoro & Deep Work) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsWorkspaceMenuOpen(false);
-                      onOpenStudyNook();
-                    }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="p-2 rounded-lg bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 group-hover:scale-105 transition-transform shrink-0">
-                      <Clock className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium text-white group-hover:text-indigo-300 transition-colors">
-                        Học Tập (Deep Work)
-                      </div>
-                      <div className="text-[11px] text-neutral-400">
-                        Đồng hồ Pomodoro & giáo trình tập trung
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Mục 3: Tổng Quan (Dashboard & Lịch Đốm Lửa Tháng) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsWorkspaceMenuOpen(false);
-                      onOpenDashboard();
-                    }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-400/25 text-amber-300 group-hover:scale-105 transition-transform shrink-0">
-                      <Flame className="w-4 h-4 fill-amber-400" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                        <span>Tổng Quan (Dashboard)</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 font-mono">
-                          Lịch Lửa 🔥
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-neutral-400">
-                        Ghi nhận sự cố gắng & chuỗi ngày kiên trì
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Mục 4: Dự Báo Thời Tiết (Weather Forecast) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsWorkspaceMenuOpen(false);
-                      onOpenWeather();
-                    }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="p-2 rounded-lg bg-cyan-500/15 border border-cyan-400/25 text-cyan-300 group-hover:scale-105 transition-transform shrink-0">
-                      <CloudRain className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
-                        <span>Dự Báo Thời Tiết</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-mono">
-                          31°C TP. Hồ Chí Minh
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-neutral-400">
-                        Biểu đồ nhiệt độ spline, nắng ấm & mưa rào chiều lofi
-                      </div>
-                    </div>
-                  </button>
-
-                  <div className="h-[1px] bg-white/10 my-1.5" />
-
-                  {/* Quick trigger */}
-                  <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsWorkspaceMenuOpen(false);
-                        onOpenWeather();
-                      }}
-                      className="py-1.5 px-2.5 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-semibold text-center hover:bg-cyan-500/25 transition-all cursor-pointer flex items-center justify-center gap-1"
-                    >
-                      <CloudRain className="w-3 h-3" />
-                      <span>Xem Thời Tiết</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsWorkspaceMenuOpen(false);
-                        onOpenDashboard();
-                      }}
-                      className="py-1.5 px-2.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-semibold text-center hover:bg-amber-500/25 transition-all cursor-pointer flex items-center justify-center gap-1"
-                    >
-                      <Flame className="w-3 h-3 fill-amber-400" />
-                      <span>Xem Lịch Lửa</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Nút điều hướng "Không Gian Làm Việc" trực tiếp, không hover mở rộng popup che màn hình */}
+            <button
+              type="button"
+              onClick={onOpenStudyNook}
+              className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium px-4 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            >
+              <span>Không Gian Làm Việc</span>
+            </button>
 
             {/* Quick Góc Học Tập Nav Pill */}
             <button
@@ -576,38 +413,9 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
           {currentConfig.headline}
         </h1>
 
-        <div className="max-w-xl w-full space-y-4 mx-auto flex flex-col items-center">
-          {/* Email input bar */}
-          <form
-            onSubmit={handleSubscribe}
-            className="liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center gap-3 w-full shadow-2xl"
-          >
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Nhập địa chỉ email của bạn..."
-              className="text-white placeholder:text-white/40 text-base flex-1 bg-transparent border-none focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Subscribe to newsletter"
-              className="bg-white rounded-full p-3 text-black hover:scale-105 transition-transform flex items-center justify-center shrink-0 cursor-pointer shadow-md"
-            >
-              <ArrowRight className="w-5 h-5 text-black" />
-            </button>
-          </form>
-
-          {subscribed && (
-            <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-4 py-2 rounded-full animate-fade-rise">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Cảm ơn bạn! Chúng tôi đã lưu email và sẵn sàng gửi thông tin mới nhất.</span>
-            </div>
-          )}
-
+        <div className="max-w-xl w-full space-y-5 mx-auto flex flex-col items-center">
           {/* Subtitle text */}
-          <p className="text-white/90 text-sm md:text-base leading-relaxed px-4 max-w-lg">
+          <p className="text-white/90 text-sm md:text-base lg:text-lg leading-relaxed px-4 max-w-xl">
             {currentConfig.subtitle}
           </p>
 
