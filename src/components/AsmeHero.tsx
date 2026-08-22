@@ -475,11 +475,11 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
                       <div className="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
                         <span>Dự Báo Thời Tiết</span>
                         <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 font-mono">
-                          10°C Central Jakarta
+                          31°C TP. Hồ Chí Minh
                         </span>
                       </div>
                       <div className="text-[11px] text-neutral-400">
-                        Biểu đồ nhiệt độ spline, bão & mưa lofi học tập
+                        Biểu đồ nhiệt độ spline, nắng ấm & mưa rào chiều lofi
                       </div>
                     </div>
                   </button>
@@ -533,7 +533,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
               className="hidden xl:inline-flex items-center gap-1.5 text-neutral-300 hover:text-cyan-300 transition-colors text-xs font-medium px-3 py-1 rounded-full bg-white/5 border border-white/10 cursor-pointer"
             >
               <CloudRain className="w-3.5 h-3.5 text-cyan-300" />
-              <span>Thời Tiết Hôm Nay (22/08): 10°C</span>
+              <span>Thời Tiết Hôm Nay (22/08): 31°C (TP.HCM)</span>
             </button>
           </div>
 
@@ -619,7 +619,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
               className="liquid-glass rounded-full px-6 py-3 text-cyan-200 hover:text-white text-sm font-medium hover:bg-cyan-500/15 transition-all cursor-pointer inline-flex items-center gap-2 border border-cyan-400/35 shadow-lg"
             >
               <CloudRain className="w-4 h-4 text-cyan-300 animate-pulse" />
-              <span>Dự Báo Thời Tiết (10°C)</span>
+              <span>Dự Báo Thời Tiết (31°C)</span>
             </button>
 
             <button
@@ -837,7 +837,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
                   Dự Báo Thời Tiết
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-cyan-300 font-mono">
-                  <span>Hôm nay 22/08 • 10°C</span>
+                  <span>Hôm nay 22/08 • 31°C TP.HCM</span>
                 </div>
               </div>
             </div>
