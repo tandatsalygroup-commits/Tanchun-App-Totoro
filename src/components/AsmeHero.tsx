@@ -863,37 +863,9 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* SOCIAL ICONS FOOTER */}
+      {/* FOOTER SPACING */}
       {/* ========================================================================= */}
-      <footer className="relative z-10 flex justify-center gap-4 pb-12">
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Instagram"
-          className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all hover:scale-110 cursor-pointer"
-        >
-          <Instagram className="w-5 h-5" />
-        </a>
-        <a
-          href="https://twitter.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Twitter"
-          className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all hover:scale-110 cursor-pointer"
-        >
-          <Twitter className="w-5 h-5" />
-        </a>
-        <button
-          type="button"
-          onClick={onOpenDashboard}
-          aria-label="Global Focus Community"
-          className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all hover:scale-110 cursor-pointer"
-          title="Tổng quan nỗ lực"
-        >
-          <Globe className="w-5 h-5" />
-        </button>
-      </footer>
+      <footer className="relative z-10 pb-16 pointer-events-none" />
     </div>
   );
 };
