@@ -644,12 +644,12 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
       </main>
 
       {/* ========================================================================= */}
-      {/* FLOATING GLASSMORPHISM FEATURE CARDS (Lơ lửng 4 góc xung quanh bối cảnh) */}
+      {/* FLOATING GLASSMORPHISM FEATURE CARDS (Chỉ hiển thị trên máy tính/màn hình lớn - Ẩn trên điện thoại để không che khung hình) */}
       {/* ========================================================================= */}
-      <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
+      <div className="hidden md:block absolute inset-0 pointer-events-none z-20 overflow-hidden">
         {/* CARD 1: Đồng hồ Pomodoro (Phía bên trái) */}
         <div
-          className={`absolute left-4 sm:left-10 md:left-14 lg:left-24 top-[48%] sm:top-[52%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow ${
+          className={`absolute left-6 md:left-10 lg:left-20 xl:left-28 top-[50%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow ${
             activeFloatingCard === 'pomodoro' ? 'scale-105 z-30' : 'scale-100'
           }`}
           onMouseEnter={() => setActiveFloatingCard('pomodoro')}
@@ -657,7 +657,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
           onClick={onOpenStudyNook}
         >
           <div
-            className={`liquid-glass-card rounded-2xl p-3 sm:p-4 max-w-[200px] sm:max-w-[230px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
+            className={`liquid-glass-card rounded-2xl p-3.5 sm:p-4 max-w-[210px] sm:max-w-[230px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
               activeFloatingCard === 'pomodoro'
                 ? 'border-cyan-400/60 shadow-cyan-500/20 bg-[#08182b]/85'
                 : 'border-white/15 bg-black/40 hover:border-cyan-400/40'
@@ -699,7 +699,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
 
         {/* CARD 2: Không gian Lofi (Phía bên phải) */}
         <div
-          className={`absolute right-4 sm:right-10 md:right-14 lg:right-24 top-[46%] sm:top-[50%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow-reverse ${
+          className={`absolute right-6 md:right-10 lg:right-20 xl:right-28 top-[48%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow-reverse ${
             activeFloatingCard === 'lofi' ? 'scale-105 z-30' : 'scale-100'
           }`}
           onMouseEnter={() => setActiveFloatingCard('lofi')}
@@ -707,7 +707,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
           onClick={onOpenStudyNook}
         >
           <div
-            className={`liquid-glass-card rounded-2xl p-3 sm:p-4 max-w-[200px] sm:max-w-[230px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
+            className={`liquid-glass-card rounded-2xl p-3.5 sm:p-4 max-w-[210px] sm:max-w-[230px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
               activeFloatingCard === 'lofi'
                 ? 'border-indigo-400/60 shadow-indigo-500/20 bg-[#120f2e]/85'
                 : 'border-white/15 bg-black/40 hover:border-indigo-400/40'
@@ -764,7 +764,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
 
         {/* CARD 3: Thẻ Nhớ / Flashcard Chủ đề (Phía góc dưới bên phải) */}
         <div
-          className={`hidden sm:block absolute right-8 sm:right-16 md:right-28 lg:right-36 top-[72%] sm:top-[74%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-gentle ${
+          className={`hidden lg:block absolute right-10 md:right-16 lg:right-28 xl:right-36 top-[74%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-gent ${
             activeFloatingCard === 'flashcard' ? 'scale-105 z-30' : 'scale-100'
           }`}
           onMouseEnter={() => setActiveFloatingCard('flashcard')}
@@ -772,7 +772,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
           onClick={onOpenFlashcards}
         >
           <div
-            className={`liquid-glass-card rounded-2xl p-3 sm:p-4 max-w-[210px] sm:max-w-[240px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
+            className={`liquid-glass-card rounded-2xl p-3.5 sm:p-4 max-w-[210px] sm:max-w-[240px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
               activeFloatingCard === 'flashcard'
                 ? 'border-amber-400/60 shadow-amber-500/20 bg-[#241a08]/85'
                 : 'border-white/15 bg-black/40 hover:border-amber-400/40'
@@ -814,7 +814,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
 
         {/* CARD 4: Dự Báo Thời Tiết (Phía góc dưới bên trái) */}
         <div
-          className={`hidden sm:block absolute left-6 sm:left-12 md:left-20 lg:left-28 top-[72%] sm:top-[74%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow ${
+          className={`hidden lg:block absolute left-8 md:left-14 lg:left-24 xl:left-32 top-[74%] -translate-y-1/2 pointer-events-auto transition-all duration-300 cursor-pointer animate-float-slow ${
             activeFloatingCard === 'weather' ? 'scale-105 z-30' : 'scale-100'
           }`}
           onMouseEnter={() => setActiveFloatingCard('weather')}
@@ -822,7 +822,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
           onClick={onOpenWeather}
         >
           <div
-            className={`liquid-glass-card rounded-2xl p-3 sm:p-4 max-w-[210px] sm:max-w-[240px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
+            className={`liquid-glass-card rounded-2xl p-3.5 sm:p-4 max-w-[210px] sm:max-w-[240px] border transition-all duration-300 backdrop-blur-xl shadow-xl ${
               activeFloatingCard === 'weather'
                 ? 'border-cyan-400/60 shadow-cyan-500/20 bg-[#061825]/85'
                 : 'border-white/15 bg-black/40 hover:border-cyan-400/40'
