@@ -987,6 +987,40 @@ export interface WeatherModalProps {
 
 type ForecastViewMode = 'today' | 'tomorrow' | 'week';
 
+// Helper to dynamically calculate real calendar dates starting from today
+const getForecastDate = (offsetDays: number) => {
+  const target = new Date();
+  target.setDate(target.getDate() + offsetDays);
+
+  const dayOfMonth = String(target.getDate()).padStart(2, '0');
+  const month = String(target.getMonth() + 1).padStart(2, '0');
+  const dateLabel = `${dayOfMonth}/${month}`;
+
+  const dayOfWeekNames = [
+    'Chủ Nhật',
+    'Thứ Hai',
+    'Thứ Ba',
+    'Thứ Tư',
+    'Thứ Năm',
+    'Thứ Sáu',
+    'Thứ Bảy',
+  ];
+  const fullDayName = dayOfWeekNames[target.getDay()];
+
+  let dayName = fullDayName;
+  if (offsetDays === 0) dayName = 'Hôm nay';
+  else if (offsetDays === 1) dayName = 'Ngày mai';
+
+  const fullDate = `${fullDayName}, ${target.getDate()} Tháng ${target.getMonth() + 1}`;
+
+  return {
+    id: `forecast-day-${offsetDays}`,
+    dayName,
+    dateLabel,
+    fullDate,
+  };
+};
+
 export const WeatherModal: React.FC<WeatherModalProps> = ({
   isOpen,
   onClose,
@@ -994,20 +1028,39 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
 }) => {
   const [selectedCityId, setSelectedCityId] = useState<string>('saigon');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0); // 0 = Hôm nay (22/08)
+  const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0);
   const [viewMode, setViewMode] = useState<ForecastViewMode>('today');
   const [isRainSoundActive, setIsRainSoundActive] = useState<boolean>(false);
   const [hoveredHourlyIdx, setHoveredHourlyIdx] = useState<number | null>(null);
 
   if (!isOpen) return null;
 
+  // Enhance CITIES_DATA with real-time dates dynamically
+  const dynamicCitiesData: WeatherCity[] = CITIES_DATA.map((city) => ({
+    ...city,
+    days: city.days.map((day, idx) => {
+      const dateInfo = getForecastDate(idx);
+      return {
+        ...day,
+        id: dateInfo.id,
+        dayName: dateInfo.dayName,
+        dateLabel: dateInfo.dateLabel,
+        fullDate: dateInfo.fullDate,
+      };
+    }),
+  }));
+
   const currentCity =
-    CITIES_DATA.find((c) => c.id === selectedCityId) || CITIES_DATA[0];
+    dynamicCitiesData.find((c) => c.id === selectedCityId) || dynamicCitiesData[0];
 
   const currentDayForecast =
     currentCity.days[selectedDayIndex] || currentCity.days[0];
 
-  const filteredCities = CITIES_DATA.filter(
+  const todayInfo = getForecastDate(0);
+  const tomorrowInfo = getForecastDate(1);
+  const endOfWeekInfo = getForecastDate(6);
+
+  const filteredCities = dynamicCitiesData.filter(
     (c) =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.region.toLowerCase().includes(searchQuery.toLowerCase())
@@ -1150,7 +1203,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
             </div>
           </div>
 
-          {/* Time View Filter Tabs (Hôm nay 22/08, Ngày mai 23/08, Tuần này) */}
+          {/* Time View Filter Tabs (Hôm nay, Ngày mai, Tuần này) */}
           <div className="hidden md:flex items-center gap-1 p-1 bg-black/40 border border-white/10 rounded-full">
             <button
               type="button"
@@ -1163,7 +1216,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
             >
               <span>Hôm Nay</span>
               <span className="text-[10px] opacity-85 font-mono font-normal">
-                (22/08)
+                ({todayInfo.dateLabel})
               </span>
             </button>
 
@@ -1178,7 +1231,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
             >
               <span>Ngày Mai</span>
               <span className="text-[10px] opacity-85 font-mono font-normal">
-                (23/08)
+                ({tomorrowInfo.dateLabel})
               </span>
             </button>
 
@@ -1255,7 +1308,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
                 : 'text-neutral-400'
             }`}
           >
-            Hôm nay (22/08)
+            Hôm nay ({todayInfo.dateLabel})
           </button>
           <button
             type="button"
@@ -1266,7 +1319,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
                 : 'text-neutral-400'
             }`}
           >
-            Ngày mai (23/08)
+            Ngày mai ({tomorrowInfo.dateLabel})
           </button>
           <button
             type="button"
@@ -1360,7 +1413,7 @@ export const WeatherModal: React.FC<WeatherModalProps> = ({
               <div className="flex items-center justify-between text-xs font-semibold text-neutral-300 px-1">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Dự Báo Tuần Này (Từ 22/08 đến 28/08)</span>
+                  <span>Dự Báo Tuần Này (Từ {todayInfo.dateLabel} đến {endOfWeekInfo.dateLabel})</span>
                 </span>
                 <span className="text-[11px] text-cyan-300 font-mono">
                   {currentDayForecast.dayName} đang chọn

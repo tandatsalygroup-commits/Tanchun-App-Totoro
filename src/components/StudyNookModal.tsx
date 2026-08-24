@@ -129,13 +129,23 @@ export const StudyNookModal: React.FC<StudyNookModalProps> = ({
     );
   });
 
-  // Daily Tasks
-  const [tasks, setTasks] = useState<{ id: string; text: string; done: boolean }[]>([
-    { id: '1', text: 'Xem tài liệu Chuyên đề 2: Văn hóa AI & Quản trị', done: true },
-    { id: '2', text: 'Thực hành 2 phiên Deep Work 25 phút không mạng xã hội', done: true },
-    { id: '3', text: 'Phác thảo Roadmap Chuyển đổi số 2026', done: false },
-    { id: '4', text: 'Ghi chú 3 bài học đắt giá vào sổ tay', done: false },
-  ]);
+  // Daily Tasks with localStorage persistence
+  const [tasks, setTasks] = useState<{ id: string; text: string; done: boolean }[]>(() => {
+    const saved = localStorage.getItem('tanchun_study_tasks_v1');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        // ignore
+      }
+    }
+    return [
+      { id: '1', text: 'Xem tài liệu Chuyên đề 2: Văn hóa AI & Quản trị', done: true },
+      { id: '2', text: 'Thực hành 2 phiên Deep Work 25 phút không mạng xã hội', done: true },
+      { id: '3', text: 'Phác thảo Roadmap Chuyển đổi số 2026', done: false },
+      { id: '4', text: 'Ghi chú 3 bài học đắt giá vào sổ tay', done: false },
+    ];
+  });
   const [newTaskText, setNewTaskText] = useState('');
 
   // Web Audio Synth for Ambient Soundscapes
@@ -151,6 +161,10 @@ export const StudyNookModal: React.FC<StudyNookModalProps> = ({
   useEffect(() => {
     localStorage.setItem('velorah_study_notes', studyNotes);
   }, [studyNotes]);
+
+  useEffect(() => {
+    localStorage.setItem('tanchun_study_tasks_v1', JSON.stringify(tasks));
+  }, [tasks]);
 
   // Timer Tick
   useEffect(() => {

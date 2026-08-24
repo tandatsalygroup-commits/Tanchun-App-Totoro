@@ -131,6 +131,14 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
 
   const currentConfig = SCENE_CONFIGS[currentScene] || SCENE_CONFIGS.asme;
 
+  // Real-time dynamic date for quick weather nav pill
+  const todayDateStr = (() => {
+    const d = new Date();
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    return `${day}/${month}`;
+  })();
+
   // Ensure video auto-plays seamlessly
   useEffect(() => {
     const video = videoRef.current;
@@ -370,7 +378,7 @@ export const AsmeHero: React.FC<AsmeHeroProps> = ({
               className="hidden xl:inline-flex items-center gap-1.5 text-neutral-300 hover:text-cyan-300 transition-colors text-xs font-medium px-3 py-1 rounded-full bg-white/5 border border-white/10 cursor-pointer"
             >
               <CloudRain className="w-3.5 h-3.5 text-cyan-300" />
-              <span>Thời Tiết Hôm Nay (22/08): 31°C (TP.HCM)</span>
+              <span>Thời Tiết Hôm Nay ({todayDateStr}): 31°C (TP.HCM)</span>
             </button>
           </div>
 
